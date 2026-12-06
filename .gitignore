@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+!.env.aws.example
 *.pem
 *.key
 credentials
@@ -36,3 +37,19 @@ desktop.ini
 
 # Logs
 *.log
+
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Variables privadas de Terraform
+*.tfvars
+*.tfvars.json
+
+# Archivos temporales de Terraform
+.terraform/
+
+# Logs y errores de Terraform
+crash.log
+crash.*.log

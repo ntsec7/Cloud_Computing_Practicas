@@ -16,22 +16,44 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Conexión con DynamoDB local. Cliente de alto nivel para trabajar con games_table y responses_table (convierte los valores al formato que entiende DynamoDB)
-dynamodb = boto3.resource(
-    'dynamodb',
-    endpoint_url=os.getenv('DYNAMODB_ENDPOINT_URL'),
-    region_name=os.getenv('AWS_DEFAULT_REGION'),
-    aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID'),
-    aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY')
-)
+# dynamodb = boto3.resource(
+#     'dynamodb',
+#     endpoint_url=os.getenv('DYNAMODB_ENDPOINT_URL'),
+#     region_name=os.getenv('AWS_DEFAULT_REGION'),
+#     aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID'),
+#     aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY')
+# )
 
 # Cliente de bajo nivel de DynamoDB para las transacciones (tú conviertes los valores al formato de DynamoDB)
-dynamodb_client = boto3.client(
-    'dynamodb',
-    endpoint_url=os.getenv('DYNAMODB_ENDPOINT_URL'),
-    region_name=os.getenv('AWS_DEFAULT_REGION'),
-    aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID'),
-    aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY')
-)
+# dynamodb_client = boto3.client(
+#     'dynamodb',
+#     endpoint_url=os.getenv('DYNAMODB_ENDPOINT_URL'),
+#     region_name=os.getenv('AWS_DEFAULT_REGION'),
+#     aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID'),
+#     aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY')
+# )
+
+# Configuración de DynamoDB
+dynamodb_config = {
+    "region_name": os.getenv("AWS_DEFAULT_REGION", "eu-south-2")
+}
+
+endpoint_url = os.getenv("DYNAMODB_ENDPOINT_URL")
+
+# Si existe un endpoint, utilizamos DynamoDB Local.
+if endpoint_url:
+    dynamodb_config["endpoint_url"] = endpoint_url
+
+    dynamodb_config["aws_access_key_id"] = os.getenv(
+        "AWS_ACCESS_KEY_ID", "local"
+    )
+    dynamodb_config["aws_secret_access_key"] = os.getenv(
+        "AWS_SECRET_ACCESS_KEY", "local"
+    )
+
+# En AWS se utilizarán las credenciales del rol IAM de EC2.
+dynamodb = boto3.resource("dynamodb", **dynamodb_config)
+dynamodb_client = boto3.client("dynamodb", **dynamodb_config)
 
 # Acceso a las tablas
 games_table = dynamodb.Table('Games')

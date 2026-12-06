@@ -8,25 +8,24 @@ from botocore.exceptions import ClientError
 def get_profile_table():
     """Obtiene la tabla de perfiles de DynamoDB."""
 
-    dynamodb= boto3.resource(
-        'dynamodb',
-        endpoint_url= os.getenv(
-            'DYNAMODB_ENDPOINT',
-            'http://localhost:8002'
-        ),
-        region_name= os.getenv(
-            'AWS_DEFAULT_REGION',
-            'eu-south-2' #zaragoza
-        ),
-        aws_access_key_id=os.getenv(
-            'AWS_ACCESS_KEY_ID',
-            'local'
-        ),
-        aws_secret_access_key=os.getenv(
-            'AWS_SECRET_ACCESS_KEY',
-            'local'
+    dynamodb_config = {
+        "region_name": os.getenv("AWS_DEFAULT_REGION", "eu-south-2")
+    }
+
+    endpoint_url = os.getenv("DYNAMODB_ENDPOINT")
+
+    # Si hay un endpoint configurado, utilizamos DynamoDB Local.
+    if endpoint_url:
+        dynamodb_config["endpoint_url"] = endpoint_url
+        dynamodb_config["aws_access_key_id"] = os.getenv(
+            "AWS_ACCESS_KEY_ID", "local"
         )
-    )
+        dynamodb_config["aws_secret_access_key"] = os.getenv(
+            "AWS_SECRET_ACCESS_KEY", "local"
+        )
+
+    # En AWS, Boto3 utilizará automáticamente el rol IAM de EC2.
+    dynamodb = boto3.resource("dynamodb", **dynamodb_config)
 
     table_name = os.getenv(
         'PROFILE_TABLE',
