@@ -32,6 +32,8 @@ El sistema está formado por 4 microservicios distintos: logueo, perfil, juego y
 El código está disponible en la rama [`hito/1`](../../tree/hito/1) y su documentación en [Documentación Hito 1](./docs/Hito1.md)
 ### Hito 2
 El código está disponible en la rama [`hito/2`](../../tree/hito/2) y su documentación en [Documentación Hito 2](./docs/Hito2.md)
+### Hito 3
+El código está disponible en la rama [`hito/3`](../../tree/hito/3) y su documentación en [Documentación Hito 3](./docs/Hito3.md)
 
 
 
