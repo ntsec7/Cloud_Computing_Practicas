@@ -1,0 +1,9 @@
+
+# Dirección IP pública autorizada para acceder por SSH y a los puertos de los microservicios
+admin_cidr = "TU_IP_PUBLICA/32"
+
+# Nombre del par de claves EC2 creado en AWS
+ec2_key_name = "trivial-quiz-key"
+
+# ARN del User Pool de Amazon Cognito
+cognito_user_pool_arn = "arn:aws:cognito-idp:eu-north-1:123456789012:userpool/eu-north-1_EJEMPLO"

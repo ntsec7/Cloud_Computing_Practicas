@@ -46,6 +46,7 @@ desktop.ini
 # Variables privadas de Terraform
 *.tfvars
 *.tfvars.json
+!*.tfvars.example
 
 # Archivos temporales de Terraform
 .terraform/
