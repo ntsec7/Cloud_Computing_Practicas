@@ -10,8 +10,6 @@
   <link rel="stylesheet" href="../css/main.css"> <!--Estilos globales-->
   <link rel="stylesheet" href="../css/login.css"> <!--Estilos de login-->
 
-  <script src="../js/login.js"></script>
-
 </head>
 <body class="dark-theme">
 
@@ -25,14 +23,14 @@
 
       <form id="login-form">
         <div class="input-group">
-          <label for="username">Username or email</label>
+          <label for="email">Email</label>
           <input 
             type="text" 
-            id="username" 
-            name="username" 
-            placeholder="Ex. trivia_master or user@email.com" 
+            id="email" 
+            name="email" 
+            placeholder="Ex. user@email.com" 
             required 
-            autocomplete="username"
+            autocomplete="email"
           >
         </div>
 
@@ -51,7 +49,7 @@
         <div id="error-message" class="error-badge" style="display: none;"></div>
 
         <button type="submit" class="btn btn-primary btn-block">
-          Enviar
+          Login
         </button>
       </form>
 
@@ -61,6 +59,8 @@
       </div>
     </div>
   </div>
-
+  
+  <script src="../js/config.js"></script>
+  <script src="../js/login.js"></script>
 </body>
 </html>

@@ -1,0 +1,158 @@
+/* Sobrescribe el centrado vertical de login/registro para que el menú vaya arriba */
+body.app-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   MENÚ SUPERIOR (3 PARTES)
+   ========================================== */
+.top-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.nav-btn:hover {
+  color: var(--text-main);
+  background-color: rgba(244, 63, 94, 0.08);
+}
+
+.nav-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  background-color: rgba(244, 63, 94, 0.12);
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL Y FILTROS
+   ========================================== */
+.game-container {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.filters-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.filter-group select {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #0d0914;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.filter-group select option {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+}
+
+/* ==========================================
+   BOTÓN GRANDE: NEW GAME
+   ========================================== */
+.action-zone {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.btn-new-game {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 40px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #0d0914;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 28px var(--primary-glow), 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-new-game:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 36px rgba(244, 63, 94, 0.45), 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+.btn-new-game:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Responsive para pantallas estrechas */
+@media (max-width: 600px) {
+  .filters-bar {
+    grid-template-columns: 1fr;
+  }
+}

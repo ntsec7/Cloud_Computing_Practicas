@@ -31,6 +31,7 @@ resource "aws_iam_role_policy" "app_policy" {
           "dynamodb:UpdateItem",
           "dynamodb:DeleteItem",
           "dynamodb:Query",
+          "dynamodb:Scan",
           "dynamodb:TransactWriteItems",
           "dynamodb:BatchWriteItem"
         ]
@@ -99,14 +100,21 @@ resource "aws_instance" "app" {
   associate_public_ip_address = true
 
   # Instalar Docker y Git al iniciar la instancia
+
+  # Instalar Docker, Docker Compose y Git
   user_data = <<-EOF
     #!/bin/bash
+    set -eux
+
     dnf update -y
-    dnf install -y docker git
+    dnf install -y docker git docker-compose-plugin
+
     systemctl enable docker
     systemctl start docker
+
     usermod -aG docker ec2-user
   EOF
+
 
   tags = {
     Name    = "${var.project_name}-ec2"

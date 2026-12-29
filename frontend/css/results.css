@@ -1,0 +1,44 @@
+/* ==========================================
+   PANTALLA DE RESUMEN DE PARTIDA (RESULTS)
+   ========================================== */
+body.results-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.results-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.btn-continue {
+  width: 100%;
+  max-width: 320px;
+  padding: 16px 32px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #0d0914;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--primary-glow);
+  transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-continue:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(244, 63, 94, 0.4);
+}
+
+.btn-continue:active {
+  transform: translateY(0) scale(0.98);
+}

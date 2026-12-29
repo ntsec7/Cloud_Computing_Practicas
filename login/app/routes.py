@@ -12,6 +12,7 @@ from app.services import (
     register_user,
     update_admin_user_data,
     update_my_data,
+    get_admin_users
 )
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
@@ -282,6 +283,40 @@ def delete_account_route():
 
 
 # RUTAS DE ADMIN
+@admin_bp.route("/users", methods=["GET"])
+def get_admin_users_route():
+    """Permite a un administrador consultar todos los usuarios."""
+
+    access_token = request.headers.get("Authorization", "")
+
+    if not access_token.startswith("Bearer "):
+        return jsonify({
+            "error": "Falta el token de acceso"
+        }), 401
+
+    access_token = access_token.replace("Bearer ", "", 1)
+
+    try:
+        users = get_admin_users(access_token)
+
+        return jsonify(users), 200
+
+    except PermissionError:
+        return jsonify({
+            "error": "No tienes permisos de administrador"
+        }), 403
+
+    except Exception as error:
+        print(
+            "ERROR AL CONSULTAR USUARIOS:",
+            type(error).__name__,
+            error
+        )
+
+        return jsonify({
+            "error": "No se pudo consultar la lista de usuarios"
+        }), 500
+
 @admin_bp.route("/users/<user_id>", methods=["GET"])
 def get_admin_user_data_route(user_id):
     """Permite a un administrador consultar una cuenta."""

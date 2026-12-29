@@ -152,6 +152,31 @@ services:
       start_period: 15s # da 15seg para arrancar sin contabilizar fallos
 
 
+  # Frontend de la aplicación
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    ports:
+      - "8082:80"
+
+    depends_on:
+      login:
+        condition: service_healthy
+      profile:
+        condition: service_healthy
+      game:
+        condition: service_healthy
+      statistics:
+        condition: service_healthy
+
+    networks:
+      - profile-network
+      - game-network
+
+    restart: unless-stopped
+
 
 #REDES DE COMUNICACIÓN ENTRE LOS CONTENEDORES
 networks:

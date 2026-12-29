@@ -139,3 +139,31 @@ def delete_profile(user_id):
         if error.response['Error']['Code'] == 'ConditionalCheckFailedException':
             return False
         raise
+
+# Consultar todos los perfiles
+def get_all_profiles():
+    """Devuelve todos los perfiles almacenados."""
+
+    table = get_profile_table()
+
+    response = table.scan()
+
+    profiles = response.get('Items', [])
+
+    # DynamoDB puede devolver los resultados paginados.
+    while 'LastEvaluatedKey' in response:
+        response = table.scan(
+            ExclusiveStartKey=response['LastEvaluatedKey']
+        )
+        profiles.extend(response.get('Items', []))
+
+    # Devolver únicamente los campos necesarios.
+    return [
+        {
+            'user_id': profile['user_id'],
+            'name': profile['name'],
+            'username': profile['username'],
+            'avatar_id': profile['avatar_id']
+        }
+        for profile in profiles
+    ]

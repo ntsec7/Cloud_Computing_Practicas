@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/login.css">
 
   <!-- Lógica de registro -->
+  <script src="../js/config.js"></script>
   <script src="../js/register.js" defer></script>
 </head>
 
@@ -36,6 +37,58 @@
             placeholder="Ex. trivia_master" 
             required 
             autocomplete="username"
+          >
+        </div>
+
+        <div class="input-group">
+          <label>Choose your profile image</label>
+          
+          <!-- Campo oculto que guarda el avatar_id que se enviará al backend -->
+          <input type="hidden" id="avatar" name="avatar_id" required>
+
+          <div class="custom-select-wrapper" id="avatar-dropdown">
+            <!-- Botón visible que muestra el avatar seleccionado -->
+            <div class="custom-select-trigger" id="avatar-trigger">
+              <div class="selected-content">
+                <img src="../assets/avatars/default.png" alt="Avatar" id="selected-avatar-img" style="display: none;">
+                <span id="selected-avatar-text">Choose your avatar...</span>
+              </div>
+              <span class="arrow">▼</span>
+            </div>
+
+            <!-- Lista desplegable con las imágenes -->
+            <div class="custom-options" id="avatar-options">
+              <div class="custom-option" data-value="1" data-img="../assets/avatars/SwimmingPig.jpg">
+                <img src="../assets/avatars/SwimmingPig.jpg" alt="Swimming Pig">
+              </div>
+              <div class="custom-option" data-value="2" data-img="../assets/avatars/WeirdSpongebob.jpg">
+                <img src="../assets/avatars/WeirdSpongebob.jpg" alt="Weird Spongebob">
+              </div>
+              <div class="custom-option" data-value="3" data-img="../assets/avatars/SwagMonkey.jpg">
+                <img src="../assets/avatars/SwagMonkey.jpg" alt="Swag Monkey">
+              </div>
+              <div class="custom-option" data-value="4" data-img="../assets/avatars/WildBarbie.jpg">
+                <img src="../assets/avatars/WildBarbie.jpg" alt="Wild Barbie">
+              </div>
+              <div class="custom-option" data-value="5" data-img="../assets/avatars/OldCow.jpg">
+                <img src="../assets/avatars/OldCow.jpg" alt="Old Cow">
+              </div>
+              <div class="custom-option" data-value="6" data-img="../assets/avatars/SlayShrek.jpg">
+                <img src="../assets/avatars/SlayShrek.jpg" alt="Slay Shrek">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="name">Name</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="Ex. Alberto Ramírez García" 
+            required 
+            autocomplete="name"
           >
         </div>
 

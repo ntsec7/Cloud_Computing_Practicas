@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Cloud - Game Results</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/png" href="../assets/logo.png?v=1">
+
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/stats.css">   <!-- Reutiliza las tarjetas y barra de progreso -->
+  <link rel="stylesheet" href="../css/results.css"> <!-- Centrado sin menú y botón Continue -->
+
+  <script src="../js/config.js"></script>
+  <script src="../js/results.js" defer></script>
+</head>
+<body class="dark-theme results-layout">
+
+  <!-- CONTENIDO PRINCIPAL (sin barra superior) -->
+  <main class="stats-container">
+    <div class="stats-header">
+      <div id="error-message" class="error-badge" style="display: none;"></div>
+      <h2>Game Summary</h2>
+      <p>Your performance in this game</p>
+    </div>
+
+    <!-- Tarjeta destacada: Porcentaje de acierto de esta partida -->
+    <section class="accuracy-card">
+      <div class="accuracy-top">
+        <span class="stat-label">Accuracy Rate</span>
+        <strong id="accuracy-rate" class="accuracy-value">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="accuracy-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- Cuadrícula con las 4 métricas numéricas de esta partida -->
+    <section class="stats-grid">
+      <div class="stat-card correct">
+        <span class="stat-label">Correct Answers</span>
+        <strong id="correct-answers" class="stat-value">0</strong>
+      </div>
+
+      <div class="stat-card incorrect">
+        <span class="stat-label">Incorrect Answers</span>
+        <strong id="incorrect-answers" class="stat-value">0</strong>
+      </div>
+
+      <div class="stat-card total">
+        <span class="stat-label">Total Questions</span>
+        <strong id="total-answers" class="stat-value">0</strong>
+      </div>
+
+      <div class="stat-card time">
+        <span class="stat-label">Avg. Response Time</span>
+        <strong id="avg-time" class="stat-value">0.0s</strong>
+      </div>
+    </section>
+
+    <!-- Botón Continue -->
+    <div class="results-actions">
+      <button type="button" id="continue-btn" class="btn-continue">
+        Continue
+      </button>
+    </div>
+  </main>
+
+</body>
+</html>

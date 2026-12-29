@@ -4,7 +4,7 @@ import os
 from botocore.exceptions import ClientError
 from flask import Blueprint, jsonify, request
 
-from app.services import create_profile, delete_profile, get_profile, update_profile
+from app.services import create_profile, delete_profile, get_profile, update_profile, get_all_profiles
 
 # Crea un Blueprint de Flask, sirve para organizar las rutas de una aplicación en módulos independientes
 profile_bp = Blueprint('profile', __name__, url_prefix='/profile')
@@ -177,3 +177,16 @@ def admin_update_profile_route(user_id):
         return jsonify({
             'error': 'No se pudo actualizar el perfil'
         }), 500    
+
+# GET all profiles
+@profile_bp.route('', methods=['GET'])
+def get_all_profiles_route():
+
+    try:
+        profiles = get_all_profiles()
+        return jsonify(profiles), 200
+
+    except ClientError:
+        return jsonify({
+            'error': 'No se pudieron consultar los perfiles'
+        }), 500
