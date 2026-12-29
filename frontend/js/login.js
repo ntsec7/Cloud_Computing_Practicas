@@ -7,7 +7,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
 
   try {
     
-    const response = await fetch('http://localhost:5003/auth/login',{
+    const response = await fetch(`${API_BASE_URL.login}/auth/login`,{
       method:'POST',
       headers:{
         'Content-Type':'application/json'
@@ -37,7 +37,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
     //Guardamos el correo del usuario
     localStorage.setItem('currentUser', email);
 
-    const userResponse = await fetch('http://localhost:5003/auth/me', {
+    const userResponse = await fetch(`${API_BASE_URL.login}/auth/me`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${data.tokens.access_token}`

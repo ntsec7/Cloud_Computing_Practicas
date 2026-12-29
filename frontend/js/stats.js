@@ -30,7 +30,7 @@ async function loadStats() {
     // Si todavía no está guardado, lo obtenemos de /auth/me
     if (!userId) {
 
-        const userResponse = await fetch('http://localhost:5003/auth/me', {
+        const userResponse = await fetch(`${API_BASE_URL.login}/auth/me`, {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -48,7 +48,7 @@ async function loadStats() {
     }
 
     //Obtener las estadísticas
-    const response = await fetch(`http://localhost:5005/statistics/user/${userId}`, {
+    const response = await fetch(`${API_BASE_URL.statistics}/statistics/user/${userId}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
 

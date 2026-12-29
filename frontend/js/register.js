@@ -89,7 +89,7 @@ form.addEventListener('submit', async (e) => {
   try {
     
     // Petición al microservicio de Login
-    const response = await fetch('http://localhost:5003/auth/register', {
+    const response = await fetch(`${API_BASE_URL.login}/auth/register`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

@@ -58,7 +58,7 @@ async function submitAnswer(answerIndex){
   });
 
   try{
-    const response= await fetch(`http://localhost:5004/game/${gameId}/answer`,{
+    const response= await fetch(`${API_BASE_URL.game}/game/${gameId}/answer`,{
       method:'POST',
       headers:{
         'Content-Type':'application/json',

@@ -97,7 +97,7 @@ resource "aws_security_group" "app" {
     cidr_blocks = [var.admin_cidr]
   }
 
-  # Acceso HTTP
+  # Acceso HTTP al frontend mediante Nginx
   ingress {
     description = "Acceso HTTP"
     from_port   = 80
@@ -113,38 +113,6 @@ resource "aws_security_group" "app" {
     to_port     = 443
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    description = "Profile API"
-    from_port   = 5002
-    to_port     = 5002
-    protocol    = "tcp"
-    cidr_blocks = [var.admin_cidr]
-  }
-
-  ingress {
-    description = "Login API"
-    from_port   = 5003
-    to_port     = 5003
-    protocol    = "tcp"
-    cidr_blocks = [var.admin_cidr]
-  }
-
-  ingress {
-    description = "Game API"
-    from_port   = 5004
-    to_port     = 5004
-    protocol    = "tcp"
-    cidr_blocks = [var.admin_cidr]
-  }
-
-  ingress {
-    description = "Statistics API"
-    from_port   = 5005
-    to_port     = 5005
-    protocol    = "tcp"
-    cidr_blocks = [var.admin_cidr]
   }
 
   # Permitir salida de trafico

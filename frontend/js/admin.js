@@ -70,7 +70,7 @@ async function loadUsers() {
 
   try {
     
-    const response = await fetch('http://localhost:5003/admin/users', {
+    const response = await fetch(`${API_BASE_URL.login}/admin/users`, {
       method: 'GET',
       headers: {
           'Authorization': `Bearer ${token}`

@@ -62,7 +62,7 @@ async function loadUserData() {
       return;
     }
 
-  const response = await fetch(`http://localhost:5003/admin/users/${targetUserId}`, {
+  const response = await fetch(`${API_BASE_URL.login}/admin/users/${targetUserId}`, {
     method: 'GET',
     headers: {
         'Authorization': `Bearer ${token}`
@@ -168,7 +168,7 @@ document.getElementById('edit-user-form').addEventListener('submit', async (e) =
       // Actualizar perfil solamente si hay cambios
       if (Object.keys(changedData).length > 0) {
         // 1. Actualizar perfil
-        const profileResponse = await fetch(`http://localhost:5003/admin/users/${originalUserData.user_id}`, {
+        const profileResponse = await fetch(`${API_BASE_URL.login}/admin/users/${originalUserData.user_id}`, {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',
@@ -197,7 +197,7 @@ document.getElementById('edit-user-form').addEventListener('submit', async (e) =
       // 2. Cambiar contraseña, si el usuario ha escrito una nueva
       if (password) {
 
-          const passwordResponse = await fetch(`http://localhost:5003/admin/users/${targetUserId}/password`, {
+          const passwordResponse = await fetch(`${API_BASE_URL.login}/admin/users/${targetUserId}/password`, {
               method: 'PATCH',
               headers: {
                   'Content-Type': 'application/json',
@@ -269,7 +269,7 @@ document.getElementById('modal-confirm-btn').addEventListener('click', async () 
 
   try {
 
-      const response = await fetch(`http://localhost:5003/admin/users/${targetUserId}`, {
+      const response = await fetch(`${API_BASE_URL.login}/admin/users/${targetUserId}`, {
           method: 'DELETE',
           headers: {
               'Authorization': `Bearer ${token}`

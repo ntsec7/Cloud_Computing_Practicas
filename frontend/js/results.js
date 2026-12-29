@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   try{
 
-    const response = await fetch(`http://localhost:5005/statistics/game/${game.game_id}`, {
+    const response = await fetch(`${API_BASE_URL.statistics}/statistics/game/${game.game_id}`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`

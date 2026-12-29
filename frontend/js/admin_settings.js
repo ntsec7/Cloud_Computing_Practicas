@@ -48,7 +48,7 @@ async function loadUserData() {
 
     try {
 
-        const response = await fetch('http://localhost:5003/auth/me', {
+        const response = await fetch(`${API_BASE_URL.login}/auth/me`, {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -205,7 +205,7 @@ document.getElementById('admin-settings-form').addEventListener('submit', async 
       // Actualizar perfil solamente si hay cambios
       if (Object.keys(changedData).length > 0) {
         // 1. Actualizar perfil
-        const profileResponse = await fetch('http://localhost:5003/auth/me', {
+        const profileResponse = await fetch(`${API_BASE_URL.login}/auth/me`, {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',
@@ -242,7 +242,7 @@ document.getElementById('admin-settings-form').addEventListener('submit', async 
       // 2. Cambiar contraseña, si el usuario ha escrito una nueva
       if (password) {
 
-          const passwordResponse = await fetch('http://localhost:5003/auth/change-password', {
+          const passwordResponse = await fetch(`${API_BASE_URL.login}/auth/change-password`, {
               method: 'POST',
               headers: {
                   'Content-Type': 'application/json',
@@ -323,7 +323,7 @@ document.getElementById('modal-confirm-btn').addEventListener('click', async () 
 
   try {
 
-      const response = await fetch('http://localhost:5003/auth/account', {
+      const response = await fetch(`${API_BASE_URL.login}/auth/account`, {
           method: 'DELETE',
           headers: {
               'Authorization': `Bearer ${token}`
@@ -372,7 +372,7 @@ document.getElementById('logout-btn').addEventListener('click', async () => {
 
     try {
 
-        const response = await fetch('http://localhost:5003/auth/logout', {
+        const response = await fetch(`${API_BASE_URL.login}/auth/logout`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${token}`

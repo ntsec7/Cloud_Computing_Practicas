@@ -30,7 +30,7 @@ async function loadUserStats() {
 
   try {
 
-    const response = await fetch(`http://localhost:5005/statistics/user/${targetUserId}`, {
+    const response = await fetch(`${API_BASE_URL.statistics}/statistics/user/${targetUserId}`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`

@@ -23,7 +23,7 @@ document.getElementById('new-game-btn').addEventListener('click', async () => {
 
   try{
 
-    const response = await fetch('http://localhost:5004/game/', {
+    const response = await fetch(`${API_BASE_URL.game}/game/`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
