@@ -1,0 +1,197 @@
+/* ==========================================
+   PANEL DE ADMINISTRACIÓN (USERS)
+   ========================================== */
+
+/* Sobrescribe las 3 columnas de .top-nav para dejar solo 2 (Users y Settings) */
+.top-nav.admin-nav {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.admin-container {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.admin-header {
+  text-align: center;
+}
+
+.admin-header h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.admin-header p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Listado vertical de rectángulos */
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Rectángulo de cada usuario */
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.user-row:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 14px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+/* Bloque izquierdo: Avatar + Nombre/Username */
+.user-main-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.user-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+  flex-shrink: 0;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-fullname {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-username {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bloque derecho: Botones Lápiz y Gráfica */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.icon-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: #0d0914;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.icon-action-btn:hover {
+  border-color: var(--primary);
+  background-color: rgba(244, 63, 94, 0.15);
+  color: var(--primary);
+}
+
+.icon-action-btn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 560px) {
+  .user-row {
+    padding: 14px 16px;
+  }
+
+  .user-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .user-fullname {
+    font-size: 1.05rem;
+  }
+}
+
+/* Cabecera superior con flecha atrás */
+.edit-header {
+  width: 100%;
+  padding: 20px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.back-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 14px var(--primary-glow);
+  transform: translateX(-2px);
+}
+
+/* Flecha atrás alineada al mismo nivel que el título centrado */
+.stats-header-with-back {
+  position: relative;
+}
+
+.stats-back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.stats-back-btn:hover {
+  transform: translateY(-50%) translateX(-2px);
+}

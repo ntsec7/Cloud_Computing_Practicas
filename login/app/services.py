@@ -379,6 +379,44 @@ def delete_account(access_token):
 
 
 #OPERACIONES DE ADMIN
+def get_admin_users(access_token):
+    """Permite a un administrador consultar todos los usuarios."""
+
+    # Identificar al administrador autenticado.
+    admin = cognito.get_user(
+        AccessToken=access_token
+    )
+
+    admin_id = next(
+        attribute["Value"]
+        for attribute in admin["UserAttributes"]
+        if attribute["Name"] == "sub"
+    )
+
+    # Comprobar que realmente es administrador.
+    admin_response = requests.get(
+        f"{PROFILE_SERVICE_URL}/profile/{admin_id}",
+        headers=PROFILE_HEADERS,
+        timeout=5
+    )
+
+    admin_response.raise_for_status()
+    admin_profile = admin_response.json()
+
+    if admin_profile.get("role") != "admin":
+        raise PermissionError("El usuario no es administrador")
+
+    # Consultar todos los perfiles.
+    response = requests.get(
+        f"{PROFILE_SERVICE_URL}/profile",
+        headers=PROFILE_HEADERS,
+        timeout=5
+    )
+
+    response.raise_for_status()
+
+    return response.json()
+
 def get_admin_user_data(access_token, target_user_id):
     """Permite a un administrador consultar los datos de cualquier usuario."""
 

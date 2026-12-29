@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Cloud - Admin Users</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/png" href="../assets/logo.png?v=1">
+
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/game.css">  <!-- Reutiliza el layout y la barra superior -->
+  <link rel="stylesheet" href="../css/admin.css"> <!-- Estilos propios de administración -->
+
+  <script src="../js/admin.js" defer></script>
+</head>
+<body class="dark-theme app-layout">
+
+  <!-- MENÚ SUPERIOR DE ADMINISTRACIÓN (2 PARTES) -->
+  <header class="top-nav admin-nav">
+    <!-- 1. Users (Icono de usuario) - ACTIVO -->
+    <a href="admin.html" class="nav-btn active" title="Users">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Users</span>
+    </a>
+
+    <!-- 2. Settings (Engranaje) -->
+    <a href="admin_settings.html" class="nav-btn" title="Settings">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>Settings</span>
+    </a>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="admin-container">
+    <div class="admin-header">
+      <h2>Users Management</h2>
+      <p>Select a user to edit their profile or view their statistics</p>
+    </div>
+
+    <!-- Listado de rectángulos de usuarios -->
+    <section id="users-list" class="users-list">
+      <!-- Las tarjetas se renderizan dinámicamente desde admin.js -->
+    </section>
+
+    <div id="admin-error" class="error-badge" style="display: none;"></div>
+  </main>
+
+</body>
+</html>

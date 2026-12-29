@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Cloud - Answer</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/png" href="../assets/logo.png?v=1">
+
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/answer.css">
+
+  <script src="../js/answer.js" defer></script>
+</head>
+<body class="dark-theme answer-layout">
+
+  <main class="answer-container">
+    <div class="answer-card">
+      <!-- Estado: Correct (verde) o Incorrect (rojo) -->
+      <div id="result-badge" class="result-badge correct">
+        Correct
+      </div>
+
+      <!-- Pregunta -->
+      <section class="answer-section">
+        <span class="section-label">Question</span>
+        <h2 id="question-text" class="question-text">
+          Loading question...
+        </h2>
+      </section>
+
+      <!-- Respuesta correcta -->
+      <section class="answer-section">
+        <span class="section-label">Correct Answer</span>
+        <p id="correct-answer" class="correct-answer-box">
+          Loading answer...
+        </p>
+      </section>
+
+      <!-- Botón Continue -->
+      <button type="button" id="continue-btn" class="btn-continue">
+        Continue
+      </button>
+    </div>
+  </main>
+
+</body>
+</html>

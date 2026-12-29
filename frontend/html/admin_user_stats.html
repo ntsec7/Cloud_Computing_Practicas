@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Cloud - User Stats</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/png" href="../assets/logo.png?v=1">
+
+  <!-- Estilos CSS reusados -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/game.css">
+  <link rel="stylesheet" href="../css/stats.css">
+  <link rel="stylesheet" href="../css/admin.css">
+
+  <script src="../js/admin_user_stats.js" defer></script>
+</head>
+<body class="dark-theme app-layout">
+
+  <!-- MENÚ SUPERIOR DE ADMINISTRACIÓN (2 PARTES) -->
+  <header class="top-nav admin-nav">
+    <!-- 1. Users (Icono de usuario) - ACTIVO -->
+    <a href="admin.html" class="nav-btn active" title="Users">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Users</span>
+    </a>
+
+    <!-- 2. Settings (Engranaje) -->
+    <a href="admin_settings.html" class="nav-btn" title="Settings">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>Settings</span>
+    </a>
+  </header>
+
+<!-- CONTENIDO PRINCIPAL -->
+  <main class="stats-container">
+    <div class="stats-header stats-header-with-back">
+      <a href="admin.html" class="back-btn stats-back-btn" title="Back to users" aria-label="Back to users">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+
+      <h2 id="stats-title">User Statistics</h2>
+      <p id="stats-subtitle">Global performance overview</p>
+    </div>
+
+    <!-- Tarjeta destacada: Porcentaje de acierto -->
+    <section class="accuracy-card">
+      <div class="accuracy-top">
+        <span class="stat-label">Accuracy Rate</span>
+        <strong id="accuracy-rate" class="accuracy-value">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="accuracy-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- Cuadrícula con las 4 métricas numéricas -->
+    <section class="stats-grid">
+      <div class="stat-card correct">
+        <span class="stat-label">Correct Answers</span>
+        <strong id="correct-answers" class="stat-value">0</strong>
+      </div>
+
+      <div class="stat-card incorrect">
+        <span class="stat-label">Incorrect Answers</span>
+        <strong id="incorrect-answers" class="stat-value">0</strong>
+      </div>
+
+      <div class="stat-card total">
+        <span class="stat-label">Total Questions</span>
+        <strong id="total-answers" class="stat-value">0</strong>
+      </div>
+
+      <div class="stat-card time">
+        <span class="stat-label">Avg. Response Time</span>
+        <strong id="avg-time" class="stat-value">0.0s</strong>
+      </div>
+    </section>
+
+    <div id="stats-error" class="error-badge" style="display: none;"></div>
+  </main>
+
+</body>
+</html>
