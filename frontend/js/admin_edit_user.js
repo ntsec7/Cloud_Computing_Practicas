@@ -15,6 +15,7 @@ const options = document.querySelectorAll('.custom-option');
 const hiddenInput = document.getElementById('avatar');
 const selectedImg = document.getElementById('selected-avatar-img');
 const selectedText = document.getElementById('selected-avatar-text');
+const errorBadge = document.getElementById('error-message');
 
 function selectAvatar(avatarId) {
   const option = document.querySelector(`.custom-option[data-value="${avatarId}"]`);
@@ -56,43 +57,53 @@ async function loadUserData() {
     return;
   }
   
-    if (!targetUserId) {
-      errorBadge.textContent = 'User ID not provided.';
-      errorBadge.style.display = 'block';
-      return;
-    }
-
-  const response = await fetch(`${API_BASE_URL.login}/admin/users/${targetUserId}`, {
-    method: 'GET',
-    headers: {
-        'Authorization': `Bearer ${token}`
-    }
-  });
-
-  data= await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Could not load user data.');
+  if (!targetUserId) {
+    errorBadge.textContent = 'User ID not provided.';
+    errorBadge.style.display = 'block';
+    return;
   }
 
-  const user = {
-    user_id: targetUserId,
-    username: data.username,
-    avatar_id: data.avatar_id,
-    name: data.name,
-    email: data.email,
-    role: data.role
-  };
+  try{
 
-  originalUserData=user;
+    const response = await fetch(`${API_BASE_URL.login}/admin/users/${targetUserId}`, {
+      method: 'GET',
+      headers: {
+          'Authorization': `Bearer ${token}`
+      }
+    });
 
-  document.getElementById('editing-subtitle').textContent = `Editing ${user.username}`;
+    const data= await response.json();
 
-  document.getElementById('username').value = user.username;
-  document.getElementById('name').value = user.name;
-  document.getElementById('email').value = user.email;
-  document.getElementById('role').value = user.role;
-  selectAvatar(user.avatar_id);
+    if (!response.ok) {
+      throw new Error(data.error || 'Could not load user data.');
+    }
+
+    const user = {
+      user_id: targetUserId,
+      username: data.username,
+      avatar_id: data.avatar_id,
+      name: data.name,
+      email: data.email,
+      role: data.role
+    };
+
+    originalUserData=user;
+
+    document.getElementById('editing-subtitle').textContent = `Editing ${user.username}`;
+
+    document.getElementById('username').value = user.username;
+    document.getElementById('name').value = user.name;
+    document.getElementById('email').value = user.email;
+    document.getElementById('role').value = user.role;
+    selectAvatar(user.avatar_id);
+  
+  } catch(error){
+    console.error('Error loading user:', error);
+    errorBadge.textContent = error.message || 'Could not load user data.';
+    errorBadge.style.display = 'block';
+  }
+  
+
 }
 
 // ==========================================
@@ -142,9 +153,9 @@ document.getElementById('edit-user-form').addEventListener('submit', async (e) =
     changedData.email=email;
   }
 
-  if (avatarId !== originalUserData.avatar_id) {
-      changedData.avatar_id = avatarId;
-  }
+if (Number(avatarId) !== Number(originalUserData.avatar_id)) {
+    changedData.avatar_id = Number(avatarId);
+}
 
   if(role != originalUserData.role){
     changedData.role= role;
@@ -186,6 +197,7 @@ document.getElementById('edit-user-form').addEventListener('submit', async (e) =
 
           // Actualizar los datos originales
           originalUserData = {
+            user_id: targetUserId,
             username: username,
             name: name,
             email: email,
@@ -233,8 +245,6 @@ document.getElementById('edit-user-form').addEventListener('submit', async (e) =
       errorBadge.style.display = 'block';
   }
 
-  successBadge.textContent = "Succesfull change.";
-  successBadge.style.display = 'block';
 });
 
 document.getElementById('cancel-btn').addEventListener('click', () => {
@@ -260,12 +270,16 @@ deleteModal.addEventListener('click', (e) => {
   }
 });
 
-document.getElementById('modal-confirm-btn').addEventListener('click', async () => {
+document.getElementById('modal-confirm-btn').addEventListener('click', async (e) => {
   
+  const button = e.currentTarget;
+
   if (!token) {
     window.location.href = 'login.html';
     return;
   }
+
+  button.disabled = true;
 
   try {
 

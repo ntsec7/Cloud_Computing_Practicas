@@ -85,7 +85,7 @@ async function loadUsers() {
 
     renderUsers(users);
 
-  } catch (error) {
+  } catch {
 
     errorBadge.textContent = 'No se pudo cargar la lista de usuarios.';
     errorBadge.style.display = 'block';

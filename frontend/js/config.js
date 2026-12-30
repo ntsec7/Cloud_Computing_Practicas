@@ -1,4 +1,3 @@
-
 const API_BASE_URL = window.location.port === '5500'
     ? {
         profile: 'http://localhost:5002',

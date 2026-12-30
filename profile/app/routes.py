@@ -4,7 +4,13 @@ import os
 from botocore.exceptions import ClientError
 from flask import Blueprint, jsonify, request
 
-from app.services import create_profile, delete_profile, get_profile, update_profile, get_all_profiles
+from app.services import (
+    create_profile,
+    delete_profile,
+    get_all_profiles,
+    get_profile,
+    update_profile,
+)
 
 # Crea un Blueprint de Flask, sirve para organizar las rutas de una aplicación en módulos independientes
 profile_bp = Blueprint('profile', __name__, url_prefix='/profile')

@@ -2,7 +2,6 @@ let secondsElapsed = 0;
 let timerInterval = null;
 let gameId= null;
 let currentQuestion= null;
-let questionNumber= 1;
 let isSubmitting= false; 
 
 // Recuperar el token y los datos de la partida
@@ -28,7 +27,6 @@ function stopTimer() {
 //Mostrar la pregunta
 function renderQuestion(number, question) {
 
-  questionNumber= number;
   currentQuestion= question;
 
   document.getElementById('question-number').textContent = number;

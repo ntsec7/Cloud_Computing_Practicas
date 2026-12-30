@@ -6,13 +6,13 @@ from app.services import (
     delete_account,
     delete_admin_user,
     get_admin_user_data,
+    get_admin_users,
     get_my_data,
     login_user,
     logout_user,
     register_user,
     update_admin_user_data,
     update_my_data,
-    get_admin_users
 )
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
@@ -306,7 +306,7 @@ def get_admin_users_route():
             "error": "No tienes permisos de administrador"
         }), 403
 
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         print(
             "ERROR AL CONSULTAR USUARIOS:",
             type(error).__name__,

@@ -21,6 +21,13 @@ async function loadUserStats() {
     window.location.href = 'login.html';
     return;
   }
+
+  if (!targetUserId) {
+    errorBadge.textContent = 'User ID not provided.';
+    errorBadge.style.display = 'block';
+    return;
+  }
+
   const errorBadge = document.getElementById('stats-error');
   errorBadge.style.display = 'none';
 
@@ -48,7 +55,8 @@ async function loadUserStats() {
 
     renderStats({ correct, incorrect, total, accuracy, avgTime });
   } catch (error) {
-    errorBadge.textContent = 'No se pudieron cargar las estadísticas del usuario.';
+    console.error('Error loading user statistics:', error);
+    errorBadge.textContent = "User statistics couldn'b be loaded";
     errorBadge.style.display = 'block';
   }
 }

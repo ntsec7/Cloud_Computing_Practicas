@@ -45,7 +45,7 @@ document.getElementById('new-game-btn').addEventListener('click', async () => {
 
   }catch (e){
 
-    console.error('Error creating game:', error);
+    console.error('Error creating game:', e);
     alert(e.message || 'Error creating the game.');
 
   }

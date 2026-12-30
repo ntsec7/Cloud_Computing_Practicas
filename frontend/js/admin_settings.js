@@ -96,10 +96,7 @@ async function loadUserData() {
 
         console.error('Error loading user data:', error);
 
-        alert('Your session has expired or your profile could not be loaded.');
-
-        localStorage.clear();
-        window.location.href = 'login.html';
+        alert('Your profile could not be loaded. Please try again.');
     }
 }
 
@@ -157,9 +154,9 @@ document.getElementById('admin-settings-form').addEventListener('submit', async 
       changedData.name = name;
   }
 
-  if (avatarId !== originalUserData.avatar_id) {
-      changedData.avatar_id = avatarId;
-  }
+    if (Number(avatarId) !== Number(originalUserData.avatar_id)) {
+        changedData.avatar_id = Number(avatarId);
+    }
 
   if(role !== originalUserData.role){
     changedData.role = role;
@@ -211,12 +208,7 @@ document.getElementById('admin-settings-form').addEventListener('submit', async 
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             },
-            body: JSON.stringify({
-                username: username,
-                name: name,
-                avatar_id: avatarId,
-                role: role
-            })
+            body: JSON.stringify(changedData)
         });
 
         const profileData = await profileResponse.json();
@@ -231,12 +223,7 @@ document.getElementById('admin-settings-form').addEventListener('submit', async 
         }
 
         // Actualizar los datos originales
-        originalUserData = {
-          username: username,
-          name: name,
-          avatar_id: avatarId,
-          role: role
-        };
+        originalUserData = (changedData);
       }
 
       // 2. Cambiar contraseña, si el usuario ha escrito una nueva
@@ -280,8 +267,6 @@ document.getElementById('admin-settings-form').addEventListener('submit', async 
       errorBadge.style.display = 'block';
   }
 
-  successBadge.textContent = "Successful change";
-  successBadge.style.display = 'block';
 });
 
 document.getElementById('cancel-btn').addEventListener('click', () => {
