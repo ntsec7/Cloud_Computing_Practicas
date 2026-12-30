@@ -60,6 +60,34 @@ jobs:
       - name: Ejecutar tests
         run: python -m pytest -v
 
+  frontend:
+    name: Tests - Frontend
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Analizar código JavaScript
+        run: npm run lint
+
+      - name: Ejecutar tests JavaScript
+        run: npm test
+
   # Comprueba que los dockerfiles estén bien
   lint-dockerfiles:
     name: Analizar Dockerfiles
@@ -82,6 +110,7 @@ jobs:
 
     needs:
       - tests
+      - frontend
       - lint-dockerfiles
 
     permissions:
@@ -96,6 +125,7 @@ jobs:
           - profile
           - game
           - statistics
+          - frontend
 
     steps:
       - name: Descargar repositorio
