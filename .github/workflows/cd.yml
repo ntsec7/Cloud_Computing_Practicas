@@ -80,7 +80,7 @@ jobs:
           set -e
 
           SHA="${{ github.event.workflow_run.head_sha }}"
-          IMAGE_TAG="sha-${SHA:0:7}"
+          IMAGE_TAG="sha-${SHA}"
 
           echo "Deploying image tag: $IMAGE_TAG"
 
