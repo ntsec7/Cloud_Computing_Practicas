@@ -28,27 +28,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
-      
-      - name: Debug OIDC claims
-        shell: bash
-        run: |
-          RESPONSE=$(curl -sS \
-            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")
-
-          JWT=$(echo "$RESPONSE" | python -c "import sys,json; print(json.load(sys.stdin)['value'])")
-
-          OIDC_JWT="$JWT" python - <<'PY'
-          import os, json, base64
-
-          token = os.environ["OIDC_JWT"]
-          payload = token.split(".")[1]
-          payload += "=" * (-len(payload) % 4)
-          claims = json.loads(base64.urlsafe_b64decode(payload))
-
-          for key in ["iss", "aud", "sub", "repository", "ref", "event_name", "workflow_ref"]:
-              print(f"{key}: {claims.get(key)}")
-          PY
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
