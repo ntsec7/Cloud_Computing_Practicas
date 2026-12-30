@@ -54,6 +54,7 @@ A continuación, se expone una documentación sintética de los endpoints princi
 | POST | `/auth/change-password` | `previous_password`, `proposed_password` *(Bearer Token)* | Cambiar la contraseña del usuario autenticado |
 | POST | `/auth/logout` | — *(Requiere Bearer Token)* | Cerrar sesión |
 | DELETE | `/auth/account` | — *(Requiere Bearer Token)* | Eliminar la cuenta del usuario autenticado |
+| GET | `/admin/users` | — *(Requiere Bearer Token de admin)* | Consultar los datos de todos los usuarios (Admin) |
 | GET | `/admin/users/<user_id>` | — *(Requiere Bearer Token de admin)* | Consultar los datos de un usuario (Admin) |
 | PATCH | `/admin/users/<user_id>` | Campos a actualizar *(Bearer Token de admin)* | Modificar los datos de un usuario (Admin) |
 | PATCH | `/admin/users/<user_id>/password` | `new_password` *(Bearer Token de admin)* | Cambiar la contraseña de un usuario (Admin) |
@@ -64,6 +65,7 @@ A continuación, se expone una documentación sintética de los endpoints princi
 | --- | --- | --- | --- |
 | GET | `/profile/health` | — | Comprobar el estado del microservicio de perfil |
 | POST | `/profile` | `user_id`, `username`, `name`, `avatar_id` *(Requiere X-Internal-Token)* | Crear un nuevo perfil de usuario |
+| GET | `/profile` | — *(Requiere X-Internal-Token)* | Consultar los datos de todos los perfiles |
 | GET | `/profile/<user_id>` | — *(Requiere X-Internal-Token)* | Consultar los datos de un perfil |
 | PATCH | `/profile/<user_id>` | `username`, `name`, `avatar_id` *(opcionales, X-Internal-Token)* | Actualizar los datos de un perfil |
 | DELETE | `/profile/<user_id>` | — *(Requiere X-Internal-Token)* | Eliminar un perfil |
