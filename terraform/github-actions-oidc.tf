@@ -86,7 +86,8 @@ resource "aws_iam_role_policy" "github_actions_deploy" {
           "ec2:DescribeSubnets",
           "ec2:DescribeInternetGateways",
           "ec2:DescribeRouteTables",
-          "ec2:DescribeSecurityGroups"
+          "ec2:DescribeSecurityGroups",
+          "ec2:DescribeVpcAttribute",
         ]
 
         Resource = "*"
@@ -117,7 +118,8 @@ resource "aws_iam_role_policy" "github_actions_deploy" {
         Effect = "Allow"
 
         Action = [
-          "dynamodb:DescribeTable"
+          "dynamodb:DescribeTable",
+          "dynamodb:DescribeContinuousBackups",
         ]
 
         Resource = "*"
