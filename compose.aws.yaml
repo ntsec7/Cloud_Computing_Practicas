@@ -3,9 +3,7 @@ services:
 
   # Frontend de la aplicación
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    image: ghcr.io/ntsec7/cloud-computing-frontend:${IMAGE_TAG}
 
     ports:
       - "80:80"
@@ -24,9 +22,7 @@ services:
 
   # Microservicio de perfiles
   profile:
-    build:
-      context: ./profile
-      dockerfile: Dockerfile
+    image: ghcr.io/ntsec7/cloud-computing-profile:${IMAGE_TAG}
 
     env_file:
       - ./profile/.env.aws
@@ -39,9 +35,7 @@ services:
 
   # Microservicio de autenticación
   login:
-    build:
-      context: ./login
-      dockerfile: Dockerfile
+    image: ghcr.io/ntsec7/cloud-computing-login:${IMAGE_TAG}
 
     env_file:
       - ./login/.env.aws
@@ -57,10 +51,8 @@ services:
 
   # Microservicio de juego
   game:
-    build:
-      context: ./game
-      dockerfile: Dockerfile
-
+    image: ghcr.io/ntsec7/cloud-computing-game:${IMAGE_TAG}
+    
     env_file:
       - ./game/.env.aws
 
@@ -72,9 +64,7 @@ services:
 
   # Microservicio de estadísticas
   statistics:
-    build:
-      context: ./statistics
-      dockerfile: Dockerfile
+    image: ghcr.io/ntsec7/cloud-computing-statistics:${IMAGE_TAG}
 
     env_file:
       - ./statistics/.env.aws

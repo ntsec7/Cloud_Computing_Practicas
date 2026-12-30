@@ -17,3 +17,8 @@ output "ec2_public_ip" {
   description = "Direccion IP publica de la instancia EC2"
   value       = module.compute.public_ip
 }
+
+output "github_actions_role_arn" {
+  description = "ARN del rol IAM utilizado por GitHub Actions mediante OIDC"
+  value       = aws_iam_role.github_actions.arn
+}
