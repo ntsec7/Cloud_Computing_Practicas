@@ -88,6 +88,7 @@ resource "aws_iam_role_policy" "github_actions_deploy" {
           "ec2:DescribeRouteTables",
           "ec2:DescribeSecurityGroups",
           "ec2:DescribeVpcAttribute",
+          "ec2:DescribeInstanceTypes",
         ]
 
         Resource = "*"
@@ -120,6 +121,7 @@ resource "aws_iam_role_policy" "github_actions_deploy" {
         Action = [
           "dynamodb:DescribeTable",
           "dynamodb:DescribeContinuousBackups",
+          "dynamodb:DescribeTimeToLive"
         ]
 
         Resource = "*"
