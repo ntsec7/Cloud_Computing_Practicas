@@ -90,7 +90,8 @@ resource "aws_iam_role_policy" "github_actions_deploy" {
           "ec2:DescribeVpcAttribute",
           "ec2:DescribeInstanceTypes",
           "ec2:DescribeTags",
-          "ec2:DescribeInstanceAttribute"
+          "ec2:DescribeInstanceAttribute",
+          "ec2:DescribeVolumes"
         ]
 
         Resource = "*"
