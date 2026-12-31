@@ -1,0 +1,7 @@
+# Archivos Terraform: finales de línea LF en todos los sistemas
+*.tf text eol=lf
+*.tfvars text eol=lf
+*.tftpl text eol=lf
+
+# Scripts de shell
+*.sh text eol=lf
