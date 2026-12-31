@@ -102,7 +102,8 @@ resource "aws_instance" "app" {
   # Instalar Docker y Git al iniciar la instancia
 
   # Instalar Docker, Docker Compose y Git
-  user_data = <<-EOF
+  user_data = replace(
+    <<-EOF
     #!/bin/bash
     set -eux
 
@@ -114,6 +115,10 @@ resource "aws_instance" "app" {
 
     usermod -aG docker ec2-user
   EOF
+    ,
+    "\n",
+    "\r\n"
+  )
 
 
   tags = {
