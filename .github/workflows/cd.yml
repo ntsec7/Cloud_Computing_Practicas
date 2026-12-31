@@ -49,6 +49,7 @@ jobs:
           set +e
           terraform plan -input=false -detailed-exitcode -no-color > terraform-plan.log 2>&1
           result=$?
+          echo "DEBUG: Terraform exit code = $result"
           set -e
 
           cat terraform-plan.log
